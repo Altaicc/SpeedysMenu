@@ -1,0 +1,12 @@
+D:\SPT_DevShit\bin\Release\MyModMenu.deps.json
+D:\SPT_DevShit\bin\Release\MyModMenu.dll
+D:\SPT_DevShit\bin\Release\MyModMenu.pdb
+D:\SPT_DevShit\obj\Release\MyModMenu.csproj.AssemblyReference.cache
+D:\SPT_DevShit\obj\Release\MyModMenu.GeneratedMSBuildEditorConfig.editorconfig
+D:\SPT_DevShit\obj\Release\MyModMenu.AssemblyInfoInputs.cache
+D:\SPT_DevShit\obj\Release\MyModMenu.AssemblyInfo.cs
+D:\SPT_DevShit\obj\Release\MyModMenu.csproj.CoreCompileInputs.cache
+D:\SPT_DevShit\obj\Release\MyModMenu.dll
+D:\SPT_DevShit\obj\Release\refint\MyModMenu.dll
+D:\SPT_DevShit\obj\Release\MyModMenu.pdb
+D:\SPT_DevShit\obj\Release\ref\MyModMenu.dll

@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>MyModMenu</AssemblyName>
+    <!-- Change this if your SPT 5.0 folder is somewhere else -->
+    <SPTPath>E:\SPT_DEVVERSION</SPTPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <!-- Libraries from your SPT install that the mod is built against -->
+  <ItemGroup>
+    <Reference Include="$(SPTPath)\BepInEx\core\BepInEx.Core.dll" Private="false" />
+    <Reference Include="$(SPTPath)\BepInEx\core\BepInEx.Unity.IL2CPP.dll" Private="false" />
+    <Reference Include="$(SPTPath)\BepInEx\core\BepInEx.Unity.Common.dll" Private="false" />
+    <Reference Include="$(SPTPath)\BepInEx\core\Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="$(SPTPath)\BepInEx\core\SemanticVersioning.dll" Private="false" />
+    <Reference Include="$(SPTPath)\BepInEx\interop\*.dll" Private="false" />
+    <Reference Include="$(SPTPath)\BepInEx\core\0Harmony.dll" Private="false" />
+<Reference Include="$(SPTPath)\BepInEx\plugins\sptushonka\SPTushonka.Reflection.dll" Private="false" />
+  </ItemGroup>
+
+  <!-- After building, copy the mod into the game -->
+  <Target Name="CopyToGame" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(SPTPath)\BepInEx\plugins\MyModMenu" />
+  </Target>
+
+</Project>
