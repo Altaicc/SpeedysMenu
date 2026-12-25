@@ -66,7 +66,7 @@ namespace MyModMenu
             new Preset("CRIMSON", 0xE5383B, 0x140405, 0xF7E1E1),
         };
 
-        internal static Entry Highlight, Background, Text, Scav, Pmc, Boss, Loot;
+        internal static Entry Highlight, Background, Text, Scav, Pmc, Boss, Loot, Exit;
         internal static Entry[] All;   // the order they're listed in the menu
 
         internal static void Load(ConfigFile config)
@@ -78,7 +78,8 @@ namespace MyModMenu
             Pmc        = new Entry(config, "ESP PMCs", 255, 64, 50);
             Boss       = new Entry(config, "ESP Bosses", 255, 77, 255);
             Loot       = new Entry(config, "ESP Loot", 80, 230, 255);
-            All = new[] { Highlight, Background, Text, Scav, Pmc, Boss, Loot };
+            Exit       = new Entry(config, "ESP Extracts", 90, 255, 130);
+            All = new[] { Highlight, Background, Text, Scav, Pmc, Boss, Loot, Exit };
 
             // Switch to the amber look once, even if colors were already saved
             var switched = config.Bind("Menu", "Terminal Look Applied", false, "Leave this alone");

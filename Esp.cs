@@ -43,13 +43,6 @@ namespace MyModMenu
             var camera = Camera.main;
             if (me == null || camera == null) return;   // not in a raid
 
-            // New raid? Forget the old bots
-            if (currentRaid != RaidStartPatch.World.Pointer)
-            {
-                currentRaid = RaidStartPatch.World.Pointer;
-                bones.Clear();
-            }
-
             if (labelStyle == null)
             {
                 labelStyle = new GUIStyle(GUI.skin.label);
@@ -112,8 +105,15 @@ namespace MyModMenu
             }
         }
 
-        private static Transform[] SkeletonOf(EFT.Player bot)
+        internal static Transform[] SkeletonOf(EFT.Player bot)
         {
+            // New raid? Forget the old bots
+            if (currentRaid != RaidStartPatch.World.Pointer)
+            {
+                currentRaid = RaidStartPatch.World.Pointer;
+                bones.Clear();
+            }
+
             if (bones.TryGetValue(bot.Pointer, out Transform[] found)) return found;
 
             found = new Transform[BoneNames.Length];

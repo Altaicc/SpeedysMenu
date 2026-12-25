@@ -10,6 +10,7 @@ namespace MyModMenu
         {
             internal string Name;
             internal bool On;
+            internal string Word;    // ON, OFF, or something else
             internal float Until;   // when it disappears
         }
 
@@ -18,10 +19,11 @@ namespace MyModMenu
         private static readonly List<Notice> list = new List<Notice>();
         private static GUIStyle style;
 
-        internal static void Show(string name, bool on)
+        internal static void Show(string name, bool on, string word = null)
         {
             list.RemoveAll(n => n.Name == name);   // pressing again replaces the old message
-            list.Add(new Notice { Name = name, On = on, Until = Time.unscaledTime + Seconds });
+            list.Add(new Notice { Name = name, On = on, Word = word ?? (on ? "ON" : "OFF"), Until = Time.unscaledTime + Seconds });
+            Sounds.Switch();
         }
 
         // Called from the menu's OnGUI, so it works while the menu is closed
@@ -54,7 +56,7 @@ namespace MyModMenu
                 Fill(x, y, 4, h, Colors.Highlight.Value, notice.On ? fade : 0.35f * fade);
 
                 Write(new Rect(x + 16, y, 180, h), notice.Name, Colors.Text.Value, fade);
-                Write(new Rect(x + w - 64, y, 56, h), notice.On ? "ON" : "OFF",
+                Write(new Rect(x + w - 80, y, 72, h), notice.Word,
                       notice.On ? Colors.Highlight.Value : Colors.Text.Value, notice.On ? fade : 0.5f * fade);
             }
             GUI.color = old;
